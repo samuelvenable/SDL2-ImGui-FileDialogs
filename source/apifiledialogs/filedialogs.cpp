@@ -178,7 +178,7 @@ namespace {
     DWORD value = 1;
     DWORD dataSize = sizeof(value);
     LSTATUS status = RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, nullptr, &value, &dataSize);
-    bool isLightTheme = ((status == ERROR_SUCCESS) ? (value == 1) : true);
+    BOOL isLightTheme = ((status == ERROR_SUCCESS) ? (value == 1) : TRUE);
     RGBValues result = { 0.0, 0.0, 0.0 };
     if (isLightTheme) {
       result.red = (float)(243 / 255);
@@ -196,7 +196,7 @@ namespace {
     DWORD value = 1;
     DWORD dataSize = sizeof(value);
     LSTATUS status = RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme", RRF_RT_REG_DWORD, nullptr, &value, &dataSize);
-    bool isLightTheme = ((status == ERROR_SUCCESS) ? (value == 1) : true);
+    BOOL isLightTheme = ((status == ERROR_SUCCESS) ? (value == 1) : TRUE);
     RGBValues result = { 0.0, 0.0, 0.0 };
     if (isLightTheme) {
       result.red = (float)(0 / 255);
