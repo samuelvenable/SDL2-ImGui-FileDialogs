@@ -84,6 +84,8 @@ int main(int argc, const char **argv) {
       std::cout << "    --get-save-filename-ext  filter fname dir title" << "\n";
       std::cout << "    --get-directory          dname                 " << "\n";
       std::cout << "    --get-directory-alt      capt   root           " << "\n";
+      std::cout << "    --get-color              defcol                " << "\n";
+      std::cout << "    --get-color-ext          defcol title          " << "\n";
     }
     return 0;
   } else if (argc == 3 && strcmp(argv[1], "--show-message") == 0) {
@@ -112,6 +114,10 @@ int main(int argc, const char **argv) {
     std::cout << get_directory(argv[2]) << "\n";
   } else if (argc == 4 && strcmp(argv[1], "--get-directory-alt") == 0) {
     std::cout << get_directory_alt(argv[2], argv[3]) << "\n";
+  } else if (argc == 3 && strcmp(argv[1], "--get-color") == 0) {
+    std::cout << (int)::get_color((int)strtol(argv[2], nullptr, 10)) << "\n";
+  } else if (argc == 4 && strcmp(argv[1], "--get-color-ext") == 0) {
+    std::cout << (int)::get_color_ext((int)strtol(argv[2], nullptr, 10), (char *)argv[3]) << "\n";
   }
   return 0;
 }
